@@ -53,7 +53,8 @@ Then follow [your first object](https://natsu.getcortexlabs.com/guide/quick-star
 - **Grows while it runs.** [Add a node](https://natsu.getcortexlabs.com/guide/scaling) and objects move to it until the disks are even. Nothing restarts.
 - **Keeps data near its use.** What is read often stays [near your clients](https://natsu.getcortexlabs.com/guide/placement), and a far or cheap server keeps a copy of everything.
 - **Checks what it reads.** Every 64 KiB block has a checksum. If a copy is damaged, another one is read and the bad one is repaired.
-- **Speaks S3.** See [the supported operations](https://natsu.getcortexlabs.com/guide/s3) and the [clients that were tested](https://natsu.getcortexlabs.com/guide/clients).
+- **Copies without rewriting.** A copy of 1 MiB or more [shares the blocks of its source](https://natsu.getcortexlabs.com/guide/s3#shared-copies). On the three VPS below, a copy of 1 GiB took 1.16 s.
+- **Speaks S3.** rclone, restic and the AWS SDKs work. See [the supported operations](https://natsu.getcortexlabs.com/guide/s3) and the [clients that were tested](https://natsu.getcortexlabs.com/guide/clients).
 
 ## Compared with Garage
 
@@ -74,7 +75,7 @@ Both were behind the same HTTPS proxy, and each figure is the median of three ro
 Each release has one archive per CPU and a `SHA256SUMS` file. There is no separate signature.
 
 ```sh
-release=https://github.com/getcortexlabs/natsu-releases/releases/download/v0.1.0-beta.3
+release=https://github.com/getcortexlabs/natsu-releases/releases/download/v0.1.0-beta.4
 curl -fsSLO "$release/natsu-linux-amd64.tar.gz"
 curl -fsSLO "$release/SHA256SUMS"
 sha256sum --ignore-missing -c SHA256SUMS
@@ -84,8 +85,7 @@ Use `natsu-linux-arm64.tar.gz` on ARM64. Before you upgrade, read the notes of t
 
 ## Not there yet
 
-- rclone and restic get HTTP 501 from beta.3. The fix is done and comes with the next release.
-- There is no container image yet. The first one also comes with the next release.
+- A public container image.
 - Listeners on the public internet, IAM policies and temporary credentials.
 - Growing from one node to three. One node works on its own, and a cluster starts with three.
 - A stable disk format. [What will be promised](https://natsu.getcortexlabs.com/guide/storage-upgrades#promise) begins with the first stable version.
@@ -98,6 +98,6 @@ Found a bug? [Open an issue](https://github.com/getcortexlabs/natsu-releases/iss
 
 Natsu is under the [MIT license](LICENSE). The source code is not public yet.
 
-Packages after v0.1.0-beta.3 carry this license and the notices of the software inside the executable. The character art is not covered and belongs to its owners.
+Packages from v0.1.0-beta.4 on carry this license and the notices of the software inside the executable. The character art is not covered and belongs to its owners.
 
 <p align="center"><br>Made by <a href="https://getcortexlabs.com/">Cortex Labs</a></p>
