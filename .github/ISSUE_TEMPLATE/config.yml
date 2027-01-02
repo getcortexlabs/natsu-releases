@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem
+    url: https://github.com/getcortexlabs/natsu-releases/security/advisories/new
+    about: Report it in private, not in an issue.
+  - name: Documentation
+    url: https://natsu.getcortexlabs.com/guide/
+    about: Installation, S3 support, clusters and upgrades.
